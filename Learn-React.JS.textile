@@ -1,0 +1,11 @@
+****Reference: https://facebook.github.io/react/tutorial/tutorial.html
+9 things you should know about React.JS
+  1. It is just a view library
+  2. Keep the component small
+  3. Write functional components
+  4. Write stateless components
+  5. Use redux.js
+  6. Always use propTypes
+  7. Use shallow rendering
+  8. Use JSX, ES6, Babel, Webpack and NPM
+  9. Use React and Redux dev tools
