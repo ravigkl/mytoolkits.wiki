@@ -9,3 +9,105 @@
   7. Use shallow rendering
   8. Use JSX, ES6, Babel, Webpack and NPM
   9. Use React and Redux dev tools
+
+***
+Setup Environment for ReactJs Development-
+Install node.js from https://nodejs.org/en/download/ - install LTS version
+Install the following required components - babels and webpack.
+Reference: https://www.tutorialspoint.com/reactjs/reactjs_environment_setup.htm
+Step 1- Install Global Package
+C:\Users\username>npm install -g babel
+C:\Users\username>npm install -g babel-cli
+Step 2- Create Root Folder
+C:\Users\username\Desktop>mkdir reactapp
+C:\Users\username\Desktop\reactapp>npm init
+Step 3- Add Dependencies and Plugins
+C:\Users\username\Desktop\reactapp>npm install react --save
+C:\Users\username\Desktop\reactapp>npm install react-dom --save
+C:\Users\username\Desktop\reactapp>npm install babel-core
+C:\Users\username\Desktop\reactapp>npm install babel-loader
+C:\Users\username\Desktop\reactapp>npm install babel-preset-react
+C:\Users\username\Desktop\reactapp>npm install babel-preset-es2015
+Step 4- Create Files (Replace touch by type NUL >)
+C:\Users\username\Desktop\reactapp>touch index.html
+C:\Users\username\Desktop\reactapp>touch App.jsx
+C:\Users\username\Desktop\reactapp>touch main.js
+C:\Users\username\Desktop\reactapp>touch webpack.config.js
+Step 5- Set Compiler, Server and Loaders
+make the following entry in webpack.config.js file
+var config = {
+   entry: './main.js',
+	
+   output: {
+      path:'./',
+      filename: 'index.js',
+   },
+	
+   devServer: {
+      inline: true,
+      port: 8080
+   },
+	
+   module: {
+      loaders: [
+         {
+            test: /\.jsx?$/,
+            exclude: /node_modules/,
+            loader: 'babel',
+				
+            query: {
+               presets: ['es2015', 'react']
+            }
+         }
+      ]
+   }
+}
+
+module.exports = config; 
+
+***
+Open package.json and do the following
+delete test" "echo \"Error: no test specified\" && exit 1" inside "scripts" object.
+add "start": "webpack-dev-server --hot" inside "scripts" object
+Step 6- Create index.html having the following content
+<!DOCTYPE html>
+<html lang = "en">
+
+   <head>
+      <meta charset = "UTF-8">
+      <title>React App</title>
+   </head>
+
+   <body>
+      <div id = "app"></div>
+      <script src = "index.js"></script>
+   </body>
+
+</html>
+Step 7-  Create App.jsx and main.js files
+App.jsx
+
+import React from 'react';
+
+class App extends React.Component {
+   render() {
+      return (
+         <div>
+            Hello World!!!
+         </div>
+      );
+   }
+}
+
+export default App;
+
+***
+main.js
+
+import React from 'react';
+import ReactDOM from 'react-dom';
+import App from './App.jsx';
+
+ReactDOM.render(<App />, document.getElementById('app'));
+Step 8- Run the server
+C:\Users\username\Desktop\reactapp>npm start
